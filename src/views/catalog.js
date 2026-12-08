@@ -30,7 +30,13 @@ export function create(root, app) {
   const title = el('h2', { class: 'cat-title keep' }, '镜头库');
   const strip = el('div', { class: 'vf-strip' });
   const main = el('div', { class: 'cat-main' }, mapBox, el('div', { class: 'foot' }));
-  root.append(head, el('div', { class: 'cat-body' }, main, detail), strip);
+  const sheetBg = el('div', { class: 'sheet-bg' });
+  const sheetX = el('button', { class: 'sheet-x', type: 'button', 'aria-label': '关闭详情' }, '关闭');
+  const closeSheet = () => root.classList.remove('sheet');
+  const openSheet = () => root.classList.add('sheet');
+  sheetBg.addEventListener('click', closeSheet);
+  sheetX.addEventListener('click', closeSheet);
+  root.append(head, el('div', { class: 'cat-body' }, main, detail, sheetBg, sheetX), strip);
   const cell = (label, value, cls = '') => el('div', { class: `vf-cell ${cls}` }, el('span', {}, label), el('b', { title: value }, value));
   const photo = (img) => el('div', { class: 'ph' }, img);
   // log focal ruler (same scale as the 焦段图) with the selected range marked in amber
@@ -134,6 +140,7 @@ export function create(root, app) {
       card.addEventListener('click', () => {
         state.body = c.id;
         render();
+        openSheet();
       });
       mapBox.append(card);
     }
@@ -219,6 +226,7 @@ export function create(root, app) {
         card.addEventListener('click', () => {
           state.sel = l.no;
           render();
+          openSheet();
         });
         mapBox.append(card);
       }
@@ -263,6 +271,7 @@ export function create(root, app) {
       const pick = () => {
         state.sel = Number(g.dataset.no);
         render();
+        openSheet();
       };
       g.addEventListener('click', pick);
       g.addEventListener('keydown', (e) => e.key === 'Enter' && pick());

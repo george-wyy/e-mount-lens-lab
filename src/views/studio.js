@@ -576,6 +576,8 @@ export function create(root, app) {
   stage.append(vfRow, dialStrip);
   const drawerBtn = el('button', { class: 'drawer-btn', type: 'button' }, '更多设置');
   drawerBtn.addEventListener('click', () => { root.classList.toggle('drawer-open'); drawerBtn.classList.toggle('on'); });
+  const sheetX = el('button', { class: 'sheet-x', type: 'button' }, '完成');
+  sheetX.addEventListener('click', () => drawerBtn.click());
   root.classList.add('vfui');
   root.append(rail, stage, side);
 
@@ -790,6 +792,7 @@ export function create(root, app) {
   rail.append(el('div', { class: 'rail-h' }, '小课'), lessonBox);
   lessonCap.append(lessonNote);
   side.append(
+    sheetX,
     el('h3', {}, '镜头'),
     el('div', { class: 'lens-pick' }, thumb, lensSel),
     sF.root,

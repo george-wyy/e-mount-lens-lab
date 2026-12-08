@@ -151,7 +151,7 @@ export function create(root, app) {
   const cap = el('div', { class: 'lesson-cap', title: '点击收起 / 展开' }, intro);
   cap.addEventListener('click', () => cap.classList.toggle('min'));
   const pip = el('div', { class: 'b-pip' }, el('div', { class: 'pip-h' }, '结果'), slot, resultCanvas, resultText);
-  view.append(cap, pip, warn);
+  vfRow.append(cap, pip, warn); // children of the row, not the 3D view: phones stack them under the picture
 
   const note = el('div', { class: 'note' });
   const kv = el('div', { class: 'kv' });
@@ -189,6 +189,9 @@ export function create(root, app) {
     drawerBtn.classList.toggle('on', on);
   }
   drawerBtn.addEventListener('click', () => setDrawer(!root.classList.contains('drawer-open')));
+  const sheetX = el('button', { class: 'sheet-x', type: 'button' }, '完成');
+  sheetX.addEventListener('click', () => setDrawer(false));
+  side.prepend(sheetX); // phones: the drawer is a bottom sheet and needs its own close button
   const dials = [];
   function dial(s, label, short = (t) => t) {
     const val = el('b');

@@ -65,6 +65,8 @@ for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('c
 const q = new URLSearchParams(location.hash.slice(1));
 app.go(q.get('tab') || 'catalog', q.get('lens') ? { lensNo: Number(q.get('lens')) } : {});
 window.__app = app;
+const foot = document.querySelector('.site-foot');
+foot?.addEventListener('click', (e) => e.target.tagName !== 'A' && foot.classList.toggle('open'));
 initStats(app);
 window.addEventListener('hashchange', () => {
   const h = new URLSearchParams(location.hash.slice(1));
