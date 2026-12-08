@@ -1,0 +1,960 @@
+[
+ {
+  "id": "zv-e1",
+  "model": "ZV-E1",
+  "name": "ZV-E1",
+  "line": "vlog",
+  "format": "FF",
+  "sensorWmm": 35.6,
+  "sensorHmm": 23.8,
+  "megapixels": 12.1,
+  "imageWpx": 4240,
+  "imageHpx": 2832,
+  "sensorType": "BSI CMOS",
+  "isoMin": 80,
+  "isoMax": 102400,
+  "isoExtMax": 409600,
+  "dualBaseIso": "640/12800 (S-Log3, reviewer-reported; not stated by Sony)",
+  "ibis": true,
+  "ibisStops": 5.0,
+  "mechanicalShutter": false,
+  "shutterMin": "1/8000",
+  "evf": false,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.0
+   },
+   {
+    "mode": "FHD 120p",
+    "crop": null,
+    "note": "crop not stated"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active",
+   "Dynamic Active"
+  ],
+  "widthMm": 121.0,
+  "heightMm": 71.9,
+  "depthMm": 54.3,
+  "weightG": 483,
+  "releaseYM": "2023-03",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ZV-E1/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). Electronic shutter only. Weight 483 g with battery+card. S35 mode (1.5x) is FHD only per help guide. Active/Dynamic Active crop factors not captured. Stills ISO 80 base range per sony.jp."
+ },
+ {
+  "id": "zv-e10m2",
+  "model": "ZV-E10M2",
+  "name": "ZV-E10 II",
+  "line": "vlog",
+  "format": "APS-C",
+  "sensorWmm": 23.3,
+  "sensorHmm": 15.5,
+  "megapixels": 26.0,
+  "imageWpx": 6192,
+  "imageHpx": 4128,
+  "sensorType": "BSI CMOS",
+  "isoMin": 100,
+  "isoMax": 32000,
+  "isoExtMax": 102400,
+  "dualBaseIso": null,
+  "ibis": false,
+  "ibisStops": null,
+  "mechanicalShutter": false,
+  "shutterMin": "1/8000",
+  "evf": false,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0,
+    "note": "SteadyShot Standard/Off; 1.4 with Active (Sony help guide)"
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.1,
+    "note": "Standard/Off; 1.5 with Active"
+   },
+   {
+    "mode": "FHD 120p",
+    "crop": null
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active"
+  ],
+  "widthMm": 114.8,
+  "heightMm": 67.5,
+  "depthMm": 54.2,
+  "weightG": 377,
+  "releaseYM": "2024-07",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ZV-E10M2/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). No IBIS. Electronic shutter only. Depth is grip-to-monitor figure."
+ },
+ {
+  "id": "zv-e10",
+  "model": "ZV-E10",
+  "name": "ZV-E10",
+  "line": "vlog",
+  "format": "APS-C",
+  "sensorWmm": 23.5,
+  "sensorHmm": 15.6,
+  "megapixels": 24.2,
+  "imageWpx": 6000,
+  "imageHpx": 4000,
+  "sensorType": "CMOS (non-BSI Exmor)",
+  "isoMin": 100,
+  "isoMax": 32000,
+  "isoExtMax": 51200,
+  "dualBaseIso": null,
+  "ibis": false,
+  "ibisStops": null,
+  "mechanicalShutter": true,
+  "shutterMin": "1/4000",
+  "evf": false,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": null,
+    "note": "4K crop not confirmed"
+   },
+   {
+    "mode": "4K 24p",
+    "crop": null
+   },
+   {
+    "mode": "FHD 120p",
+    "crop": null
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active"
+  ],
+  "widthMm": 115.2,
+  "heightMm": 64.2,
+  "depthMm": 44.8,
+  "weightG": 343,
+  "releaseYM": "2021-07",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ZV-E10/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). No IBIS. Movie shutter max 1/4000. Depth is grip-to-monitor figure."
+ },
+ {
+  "id": "a7-iv",
+  "model": "ILCE-7M4",
+  "name": "α7 IV",
+  "line": "alpha",
+  "format": "FF",
+  "sensorWmm": 35.9,
+  "sensorHmm": 23.9,
+  "megapixels": 33.0,
+  "imageWpx": 7008,
+  "imageHpx": 4672,
+  "sensorType": "BSI CMOS",
+  "isoMin": 100,
+  "isoMax": 51200,
+  "isoExtMax": 204800,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 5.5,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0,
+    "note": "7K oversampled"
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.5,
+    "note": "APS-C S35 locked on at 4K60 per sony.jp footnote"
+   },
+   {
+    "mode": "FHD 120p",
+    "crop": null
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active"
+  ],
+  "widthMm": 131.3,
+  "heightMm": 96.4,
+  "depthMm": 79.8,
+  "weightG": 658,
+  "releaseYM": "2021-10",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-7M4/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). IBIS stops per older CIPA standard. No 4K120. Active SteadyShot adds extra crop (not captured)."
+ },
+ {
+  "id": "a7-v",
+  "model": "ILCE-7M5",
+  "name": "α7 V",
+  "line": "alpha",
+  "format": "FF",
+  "sensorWmm": 35.9,
+  "sensorHmm": 23.9,
+  "megapixels": 33.0,
+  "imageWpx": 7008,
+  "imageHpx": 4672,
+  "sensorType": "partially stacked BSI CMOS (Exmor RS)",
+  "isoMin": 100,
+  "isoMax": 51200,
+  "isoExtMax": 204800,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 7.5,
+  "mechanicalShutter": true,
+  "shutterMin": "1/16000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.0,
+    "note": "Sony help guide: full-frame angle with [4K angle of view Priority]=On; DPReview search snippet reports ~1.17x crop when Off"
+   },
+   {
+    "mode": "4K 120p",
+    "crop": 1.5,
+    "note": "APS-C/S35 only"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active",
+   "Dynamic Active"
+  ],
+  "widthMm": 130.3,
+  "heightMm": 96.4,
+  "depthMm": 82.4,
+  "weightG": 695,
+  "releaseYM": "2025-12",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-7M5/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). IBIS 7.5 stops centre / 6.5 periphery (CIPA2024). 1/16000 electronic, 1/8000 mechanical. Wikipedia: announced 2025-12-02."
+ },
+ {
+  "id": "a7c-ii",
+  "model": "ILCE-7CM2",
+  "name": "α7C II",
+  "line": "alpha",
+  "format": "FF",
+  "sensorWmm": 35.9,
+  "sensorHmm": 23.9,
+  "megapixels": 33.0,
+  "imageWpx": 7008,
+  "imageHpx": 4672,
+  "sensorType": "BSI CMOS",
+  "isoMin": 100,
+  "isoMax": 51200,
+  "isoExtMax": 204800,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 7.0,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.5,
+    "note": "APS-C/S35 equivalent per help guide"
+   },
+   {
+    "mode": "FHD 120p",
+    "crop": null
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active",
+   "Dynamic Active"
+  ],
+  "widthMm": 124.0,
+  "heightMm": 71.1,
+  "depthMm": 63.4,
+  "weightG": 514,
+  "releaseYM": "2023-08",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-7CM2/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). Mechanical 1/4000, electronic 1/8000. Date not re-verified in fetched sources. IBIS CIPA ratings differ by standard version."
+ },
+ {
+  "id": "a7cr",
+  "model": "ILCE-7CR",
+  "name": "α7CR",
+  "line": "alpha",
+  "format": "FF",
+  "sensorWmm": 35.7,
+  "sensorHmm": 23.8,
+  "megapixels": 61.0,
+  "imageWpx": 9504,
+  "imageHpx": 6336,
+  "sensorType": "BSI CMOS",
+  "isoMin": 100,
+  "isoMax": 32000,
+  "isoExtMax": 102400,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 7.0,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.2,
+    "note": "help guide: ~1.2x full-frame-size mode; 1.5 in S35"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active",
+   "Dynamic Active"
+  ],
+  "widthMm": 124.0,
+  "heightMm": 71.1,
+  "depthMm": 63.4,
+  "weightG": 515,
+  "releaseYM": "2023-08",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-7CR/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). Mechanical 1/4000, electronic 1/8000. Date not re-verified in fetched sources."
+ },
+ {
+  "id": "a7r-v",
+  "model": "ILCE-7RM5",
+  "name": "α7R V",
+  "line": "alpha",
+  "format": "FF",
+  "sensorWmm": 35.7,
+  "sensorHmm": 23.8,
+  "megapixels": 61.0,
+  "imageWpx": 9504,
+  "imageHpx": 6336,
+  "sensorType": "BSI CMOS",
+  "isoMin": 100,
+  "isoMax": 32000,
+  "isoExtMax": 102400,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 8.0,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "8K 24p",
+    "crop": 1.24,
+    "note": "Wikipedia"
+   },
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.24,
+    "note": "Wikipedia; S35 locked off at 4K60 per sony.jp"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active"
+  ],
+  "widthMm": 131.3,
+  "heightMm": 96.9,
+  "depthMm": 82.4,
+  "weightG": 723,
+  "releaseYM": "2022-10",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-7RM5/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). Wikipedia gives 1.24x for 8K24 and 4K60; Sony gives ~1.2x."
+ },
+ {
+  "id": "a7r-vi",
+  "model": "ILCE-7RM6",
+  "name": "α7R VI",
+  "line": "alpha",
+  "format": "FF",
+  "sensorWmm": 35.9,
+  "sensorHmm": 24.0,
+  "megapixels": 66.8,
+  "imageWpx": 9984,
+  "imageHpx": 6656,
+  "sensorType": "partially stacked BSI CMOS (Exmor RS)",
+  "isoMin": 100,
+  "isoMax": 32000,
+  "isoExtMax": 102400,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 8.5,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": null
+   },
+   {
+    "mode": "4K 60p",
+    "crop": null
+   },
+   {
+    "mode": "4K 120p",
+    "crop": null
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active",
+   "Dynamic Active"
+  ],
+  "widthMm": 132.7,
+  "heightMm": 96.9,
+  "depthMm": 82.9,
+  "weightG": 713,
+  "releaseYM": "2026-05",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-7RM6/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). New 2026 body (announced 2026-05-13). Video crop factors not captured. Has 8K mode per spec page."
+ },
+ {
+  "id": "a7s-iii",
+  "model": "ILCE-7SM3",
+  "name": "α7S III",
+  "line": "alpha",
+  "format": "FF",
+  "sensorWmm": 35.6,
+  "sensorHmm": 23.8,
+  "megapixels": 12.1,
+  "imageWpx": 4240,
+  "imageHpx": 2832,
+  "sensorType": "BSI CMOS",
+  "isoMin": 80,
+  "isoMax": 102400,
+  "isoExtMax": 409600,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 5.5,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 120p",
+    "crop": 1.1,
+    "note": "Wolfcrow, not on sony.jp"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active"
+  ],
+  "widthMm": 128.9,
+  "heightMm": 96.9,
+  "depthMm": 80.8,
+  "weightG": 699,
+  "releaseYM": "2020-07",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-7SM3/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). Movie ISO footnote on sony.jp truncated; still ISO 80-102400. 240fps HD mode readout 1420x804."
+ },
+ {
+  "id": "a1-ii",
+  "model": "ILCE-1M2",
+  "name": "α1 II",
+  "line": "alpha",
+  "format": "FF",
+  "sensorWmm": 35.9,
+  "sensorHmm": 24.0,
+  "megapixels": 50.1,
+  "imageWpx": 8640,
+  "imageHpx": 5760,
+  "sensorType": "stacked BSI CMOS (Exmor RS)",
+  "isoMin": 100,
+  "isoMax": 32000,
+  "isoExtMax": 102400,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 8.5,
+  "mechanicalShutter": true,
+  "shutterMin": "1/32000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "8K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 120p",
+    "crop": 1.1,
+    "note": "Sony help guide ~1.1x"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active",
+   "Dynamic Active"
+  ],
+  "widthMm": 136.1,
+  "heightMm": 96.9,
+  "depthMm": 82.9,
+  "weightG": 743,
+  "releaseYM": "2024-11",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-1M2/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). 1/32000 electronic, 1/8000 mechanical. IBIS 8.5 centre/7.0 periphery (CIPA2024)."
+ },
+ {
+  "id": "a9-iii",
+  "model": "ILCE-9M3",
+  "name": "α9 III",
+  "line": "alpha",
+  "format": "FF",
+  "sensorWmm": 35.6,
+  "sensorHmm": 23.8,
+  "megapixels": 24.6,
+  "imageWpx": 6000,
+  "imageHpx": 4000,
+  "sensorType": "global shutter stacked CMOS",
+  "isoMin": 250,
+  "isoMax": 25600,
+  "isoExtMax": 51200,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 8.0,
+  "mechanicalShutter": false,
+  "shutterMin": "1/80000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 60p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 120p",
+    "crop": null,
+    "note": "crop not confirmed"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active",
+   "Dynamic Active"
+  ],
+  "widthMm": 136.1,
+  "heightMm": 96.9,
+  "depthMm": 82.9,
+  "weightG": 703,
+  "releaseYM": "2023-11",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-9M3/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). Global shutter, no mechanical shutter. Still ISO 250-25600, ext 125-51200 (isoMin is 250; ext low 125)."
+ },
+ {
+  "id": "a6700",
+  "model": "ILCE-6700",
+  "name": "α6700",
+  "line": "alpha",
+  "format": "APS-C",
+  "sensorWmm": 23.3,
+  "sensorHmm": 15.5,
+  "megapixels": 26.0,
+  "imageWpx": 6192,
+  "imageHpx": 4128,
+  "sensorType": "BSI CMOS",
+  "isoMin": 100,
+  "isoMax": 32000,
+  "isoExtMax": 102400,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 5.0,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 120p",
+    "crop": 1.07,
+    "note": "derived: help guide 1.6x vs 1.5x baseline"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active"
+  ],
+  "widthMm": 122.0,
+  "heightMm": 69.0,
+  "depthMm": 75.1,
+  "weightG": 493,
+  "releaseYM": "2023-07",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-6700/spec.html",
+  "verified": true,
+  "notes": "Mechanical 1/4000, electronic 1/8000. releaseYM is the announcement month (sony.jp spec page has no release date). "
+ },
+ {
+  "id": "a6400",
+  "model": "ILCE-6400",
+  "name": "α6400",
+  "line": "alpha",
+  "format": "APS-C",
+  "sensorWmm": 23.5,
+  "sensorHmm": 15.6,
+  "megapixels": 24.2,
+  "imageWpx": 6000,
+  "imageHpx": 4000,
+  "sensorType": "CMOS (non-BSI Exmor)",
+  "isoMin": 100,
+  "isoMax": 32000,
+  "isoExtMax": 102400,
+  "dualBaseIso": null,
+  "ibis": false,
+  "ibisStops": null,
+  "mechanicalShutter": true,
+  "shutterMin": "1/4000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": null
+   },
+   {
+    "mode": "FHD 120p",
+    "crop": null
+   }
+  ],
+  "stabilizationModes": [],
+  "widthMm": 120.0,
+  "heightMm": 66.9,
+  "depthMm": 59.7,
+  "weightG": 403,
+  "releaseYM": "2019-01",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/ichigan/products/ILCE-6400/spec.html",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). Older body; no IBIS; movie stabilisation modes not captured."
+ },
+ {
+  "id": "fx3",
+  "model": "ILME-FX3",
+  "name": "FX3",
+  "line": "cinema",
+  "format": "FF",
+  "sensorWmm": 35.6,
+  "sensorHmm": 23.8,
+  "megapixels": 12.1,
+  "imageWpx": 4240,
+  "imageHpx": 2832,
+  "sensorType": "BSI CMOS",
+  "isoMin": 80,
+  "isoMax": 102400,
+  "isoExtMax": 409600,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 5.5,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": false,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 120p",
+    "crop": 1.1,
+    "note": "Sony: ~10% crop"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active"
+  ],
+  "widthMm": 129.7,
+  "heightMm": 77.8,
+  "depthMm": 84.5,
+  "weightG": 715,
+  "releaseYM": "2021-02",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/pro-cam/products/ILME-FX3/spec",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). Dual base ISO not confirmed on Sony pages fetched (commonly cited 800/12800 Cine EI). Weight 715 g with battery+card (630 g body). No EVF."
+ },
+ {
+  "id": "fx3a",
+  "model": "ILME-FX3A",
+  "name": "FX3A",
+  "line": "cinema",
+  "format": "FF",
+  "sensorWmm": 35.6,
+  "sensorHmm": 23.8,
+  "megapixels": 12.1,
+  "imageWpx": 4240,
+  "imageHpx": 2832,
+  "sensorType": "BSI CMOS",
+  "isoMin": 80,
+  "isoMax": 102400,
+  "isoExtMax": 409600,
+  "dualBaseIso": null,
+  "ibis": true,
+  "ibisStops": 5.5,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": false,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 120p",
+    "crop": 1.1,
+    "note": "Sony: ~10% crop"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active"
+  ],
+  "widthMm": 129.7,
+  "heightMm": 77.8,
+  "depthMm": 84.5,
+  "weightG": 715,
+  "releaseYM": "2025-05",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/pro-cam/products/ILME-FX3A/spec",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). FX3 refresh (better rear screen, IR removed); same sensor/specs. Weight 715 g with battery+card."
+ },
+ {
+  "id": "fx30",
+  "model": "ILME-FX30",
+  "name": "FX30",
+  "line": "cinema",
+  "format": "APS-C",
+  "sensorWmm": 23.3,
+  "sensorHmm": 15.5,
+  "megapixels": 26.0,
+  "imageWpx": 6192,
+  "imageHpx": 4128,
+  "sensorType": "BSI CMOS",
+  "isoMin": 100,
+  "isoMax": 32000,
+  "isoExtMax": 102400,
+  "dualBaseIso": "800/2500 (S-Log3, Sony)",
+  "ibis": true,
+  "ibisStops": 5.5,
+  "mechanicalShutter": false,
+  "shutterMin": "1/8000",
+  "evf": false,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": null
+   },
+   {
+    "mode": "4K 60p",
+    "crop": null
+   },
+   {
+    "mode": "4K 120p",
+    "crop": null,
+    "note": "120fps readout 3864x2176 per sony.jp footnote"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active"
+  ],
+  "widthMm": 129.7,
+  "heightMm": 77.8,
+  "depthMm": 84.5,
+  "weightG": 646,
+  "releaseYM": "2022-09",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/pro-cam/products/ILME-FX30/spec",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). sony.jp spec shows only electronic shutter listed. Crop factors not confirmed."
+ },
+ {
+  "id": "fx2",
+  "model": "ILME-FX2",
+  "name": "FX2",
+  "line": "cinema",
+  "format": "FF",
+  "sensorWmm": 35.9,
+  "sensorHmm": 23.9,
+  "megapixels": 33.0,
+  "imageWpx": 7008,
+  "imageHpx": 4672,
+  "sensorType": "BSI CMOS",
+  "isoMin": 100,
+  "isoMax": 51200,
+  "isoExtMax": 204800,
+  "dualBaseIso": "800/4000 (Sony)",
+  "ibis": true,
+  "ibisStops": 5.5,
+  "mechanicalShutter": true,
+  "shutterMin": "1/8000",
+  "evf": true,
+  "video": [
+   {
+    "mode": "4K 30p",
+    "crop": 1.0
+   },
+   {
+    "mode": "4K 60p",
+    "crop": 1.5,
+    "note": "S35 only at 4K60 per Sony"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active",
+   "Dynamic Active"
+  ],
+  "widthMm": 129.7,
+  "heightMm": 77.8,
+  "depthMm": 85.0,
+  "weightG": 679,
+  "releaseYM": "2025-05",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/pro-cam/products/ILME-FX2B/spec",
+  "verified": true,
+  "notes": "releaseYM is the announcement month (sony.jp spec page has no release date). Spec from FX2B page (weight 679 g body+battery+card; 594 g body). Mechanical 1/4000, electronic 1/8000. IBIS 5.5 centre/5.0 periphery (CIPA2024)."
+ },
+ {
+  "id": "fx5",
+  "model": "ILME-FX5",
+  "name": "FX5",
+  "line": "cinema",
+  "format": "FF",
+  "sensorWmm": 35.9,
+  "sensorHmm": 24.0,
+  "megapixels": 16.6,
+  "imageWpx": null,
+  "imageHpx": null,
+  "sensorType": "stacked BSI CMOS (Exmor RS, newly developed)",
+  "isoMin": 320,
+  "isoMax": 409600,
+  "isoExtMax": null,
+  "dualBaseIso": "800/4000/12800 (Fstoppers, not on sony.jp)",
+  "ibis": true,
+  "ibisStops": null,
+  "mechanicalShutter": false,
+  "shutterMin": null,
+  "evf": false,
+  "video": [
+   {
+    "mode": "5K 60p",
+    "crop": 1.0,
+    "note": "open gate / full width per press coverage"
+   },
+   {
+    "mode": "4K 120p",
+    "crop": null,
+    "note": "5K120/4K240 pending firmware"
+   }
+  ],
+  "stabilizationModes": [
+   "Standard",
+   "Active",
+   "Dynamic Active"
+  ],
+  "widthMm": 132.2,
+  "heightMm": 79.0,
+  "depthMm": 87.0,
+  "weightG": 734,
+  "releaseYM": "2026-07",
+  "launchPriceCNY": null,
+  "imageUrl": null,
+  "sourceUrl": "https://www.sony.jp/pro-cam/products/ILME-FX5/spec",
+  "verified": true,
+  "notes": "Video-only cinema body (no stills spec on sony.jp). ISO 320-409600 is movie EI. Announced 2026-07-22."
+ }
+]

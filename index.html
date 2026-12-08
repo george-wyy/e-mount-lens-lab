@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E 卡口镜头实验室</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark"></span>
+        <div>
+          <h1>E 卡口镜头实验室</h1>
+          <p>索尼 E 卡口镜头与机身 · 参数、光路与拍摄仿真</p>
+        </div>
+      </div>
+      <label class="body-pick">机身<select id="bodySel" aria-label="机身"></select></label>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="catalog" aria-selected="true">镜头库</button>
+        <button role="tab" data-tab="bench" aria-selected="false">光学台</button>
+        <button role="tab" data-tab="studio" aria-selected="false">拍摄棚</button>
+      </nav>
+    </header>
+    <main>
+      <section id="view-catalog" class="view"></section>
+      <section id="view-bench" class="view" hidden></section>
+      <section id="view-studio" class="view" hidden></section>
+    </main>
+    <footer class="site-foot">
+      非索尼官方网站，个人学习项目。产品名称与商标归 Sony Group Corporation 所有；产品图直接引用索尼官网。
+      镜头清单起点：小红书《索尼全画幅镜头全图鉴》（@无恙ヾ）。光学处方来自公开专利实施例，整理参考 Bill Claff 的
+      <a href="https://www.photonstophotos.net/GeneralTopics/Lenses/OpticalBench/OpticalBenchHub.htm" target="_blank" rel="noopener">PhotonsToPhotos Optical Bench</a>。
+      专利实施例不等于量产镜头，仿真仅供理解原理。
+      拍摄棚模特为原创角色，3D 模型由 AI 生成（腾讯混元3D）。
+      <span id="statsNote" hidden>本站匿名统计使用情况（用了哪些页面和按钮），不用 cookie，不收集个人信息。</span>
+    </footer>
+    <script src="./site.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
