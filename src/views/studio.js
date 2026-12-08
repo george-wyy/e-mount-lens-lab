@@ -569,7 +569,9 @@ export function create(root, app) {
   const ovToggle = el('button', { class: 'ov-toggle', type: 'button', title: '放大 / 缩小俯瞰图' }, '俯瞰 ⤢');
   lessonCap.addEventListener('click', () => (lessonCap.hidden = true));
   ovToggle.addEventListener('click', () => { ovWrap.classList.toggle('big'); layout(); });
-  vfRow.append(vfWrap, ovWrap, lessonCap);
+  // model picker as faces on the picture itself (the drawer copy stays): visitors rarely open the drawer
+  const faces = el('div', { class: 'faces', role: 'group', 'aria-label': '换模特' });
+  vfRow.append(vfWrap, ovWrap, lessonCap, faces);
   ovWrap.append(ovToggle);
   stage.append(vfRow, dialStrip);
   const drawerBtn = el('button', { class: 'drawer-btn', type: 'button' }, '更多设置');
@@ -634,6 +636,8 @@ export function create(root, app) {
 
   function setPerson(k) {
     st.person = k;
+    for (const b of faces.children) b.classList.toggle('on', b.dataset.k === k);
+    personSeg?.set?.(k);
     for (const [pk, o] of Object.entries(people)) o.visible = pk === k;
     const show = (o) => {
       if (!o.parent) scene.add(o);
@@ -684,6 +688,13 @@ export function create(root, app) {
   const sH = slider({ label: '机位高度', min: 0.3, max: 2.5, step: 0.01, value: st.camH, fmt: (v) => `${v.toFixed(2)} m`, onInput: (v) => ((st.camH = v), user()) });
   const sBg = slider({ label: '背景墙离人物', min: Math.log(1.5), max: Math.log(30), value: Math.log(st.bgDist), fmt: () => '', onInput: (v) => ((st.bgDist = Math.exp(v)), user()) });
   const personSeg = seg(Object.entries(MODELS).map(([k, t]) => [k, t]), st.person, (v) => setPerson(v));
+  for (const k of READY) {
+    const b = el('button', { type: 'button', class: 'face', title: `换成「${STATIC[k][0]}」`, 'aria-label': STATIC[k][0] },
+      el('img', { src: asset(`models/chars/${k}_face.jpg`), alt: '', draggable: 'false' }), el('span', {}, STATIC[k][0]));
+    b.dataset.k = k;
+    b.addEventListener('click', () => setPerson(k));
+    faces.append(b);
+  }
   const cLock = check('对焦锁定人物眼睛（Eye AF）', st.lock, (v) => ((st.lock = v), user()));
   const sFocus = slider({ label: '对焦距离', min: Math.log(0.2), max: Math.log(100), value: Math.log(st.focus), fmt: () => '', onInput: (v) => ((st.focus = Math.exp(v)), user()) });
   const sceneSeg = seg(Object.entries(SCENES).map(([k, [t, ev]]) => [k, `${t} EV${ev}`]), st.sceneKey, (v) => ((st.sceneKey = v), user()));
