@@ -926,8 +926,13 @@ export function create(root, app) {
     st.f = Math.min(l.focalMax, Math.max(l.focalMin, st.f));
     const open = maxAp(l, st.f);
     st.N = Math.min(l.fMin || 22, Math.max(open, st.N));
-    // camera pose: aim at the eyes when close, lower on the body when far
-    const aimY = st.D < 1.6 ? eye.y : eye.y - Math.min(0.42, (st.D - 1.6) * 0.25);
+    // camera pose: aim at the eyes when close, lower on the body when far; but never so low that a tight
+    // (long-lens) frame cuts off the top of the head: keep the head top inside the upper 90 % of the frame.
+    const shH = (st.aspect === '16:9' ? c.sensorWmm * (9 / 16) : c.sensorHmm) / st.crop;
+    const halfH = st.D * (shH / 2 / st.f);
+    const headTop = eye.y / 0.89 + 0.05;
+    let aimY = st.D < 1.6 ? eye.y : eye.y - Math.min(0.42, (st.D - 1.6) * 0.25);
+    aimY = Math.min(eye.y, Math.max(aimY, headTop - 0.9 * halfH));
     shot.position.set(0, st.camH, st.D);
     shot.lookAt(0, aimY, eye.z);
     shot.updateMatrixWorld();
