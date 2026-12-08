@@ -12,6 +12,7 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { el, slider, check, seg, F_STOPS, fmtM } from '../ui.js';
 import { asset, setLensImg } from '../assets.js';
 import { CHARS, loadChar, STATIC, loadStatic } from './chars.js';
+import { shrinkTextures } from './shrink.js';
 
 const SHUTTERS = [1 / 8000, 1 / 4000, 1 / 2000, 1 / 1000, 1 / 500, 1 / 250, 1 / 125, 1 / 100, 1 / 60, 1 / 50, 1 / 30, 1 / 25, 1 / 15, 1 / 8, 1 / 4];
 const SCENES = { indoor: ['室内', 7], cloudy: ['阴天', 12], sunny: ['晴天', 15] };
@@ -371,9 +372,14 @@ function buildSet() {
   scene.add(ceil);
 
   const gltf = new GLTFLoader();
+  // one load per file; every further copy is a clone that shares geometry, materials and textures.
+  // (Loading each chair/table separately put ~1 GB of duplicate textures on the GPU and crashed phones
+  // as soon as a wide or pulled-back shot brought the whole café into view.)
+  const gltfCache = new Map();
   const prop = async (id, parent, { x = 0, z = 0, y = 0, ry = 0, s = 1, h = 0, src = '' } = {}) => {
-    const g = await gltf.loadAsync(asset(src || `models/ph/${id}/${id}.gltf`));
-    const o = g.scene;
+    const url = asset(src || `models/ph/${id}/${id}.gltf`);
+    if (!gltfCache.has(url)) gltfCache.set(url, gltf.loadAsync(url).then((g) => (shrinkTextures(g.scene), g)));
+    const o = (await gltfCache.get(url)).scene.clone();
     o.scale.setScalar(s);
     if (h) {
       const b0 = new THREE.Box3().setFromObject(o);

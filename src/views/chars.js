@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { asset } from '../assets.js';
+import { shrinkTextures } from './shrink.js';
 
 const loader = new GLTFLoader();
 loader.register((parser) => new VRMLoaderPlugin(parser));
@@ -272,7 +273,7 @@ export async function loadStatic(key) {
   const [, height] = STATIC[key];
   const g = await new GLTFLoader().loadAsync(asset(`models/chars/${key}.glb`));
   const o = new THREE.Group();
-  const m = g.scene;
+  const m = shrinkTextures(g.scene, 1024);
   m.traverse((x) => {
     if (!x.isMesh) return;
     x.castShadow = true;
