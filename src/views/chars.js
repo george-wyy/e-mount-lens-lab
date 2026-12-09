@@ -298,3 +298,38 @@ export async function loadStatic(key) {
   o.userData.measureEye();
   return o;
 }
+
+// A scanned real head (Lee Perry-Smith, Infinite Realities, CC BY 3.0) on a plain dark bust: stylised characters hide
+// perspective changes, a real face doesn't. Used for 换焦段 ground truth and its demo, not offered as a studio model.
+export async function loadScanHead() {
+  const base = asset('models/head/');
+  const g = await new GLTFLoader().loadAsync(`${base}LeePerrySmith.glb`);
+  const tl = new THREE.TextureLoader();
+  const [map, nor] = await Promise.all([tl.loadAsync(`${base}Map-COL.jpg`), tl.loadAsync(`${base}Infinite-Level_02_Tangent_SmoothUV.jpg`)]);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  const head = g.scene.children[0];
+  head.material = new THREE.MeshStandardMaterial({ map, normalMap: nor, roughness: 0.55, metalness: 0 });
+  head.castShadow = true;
+  head.receiveShadow = true;
+  const o = new THREE.Group();
+  let box = new THREE.Box3().setFromObject(head);
+  const BUST_H = 0.43; // the scan runs from the top of the skull down to the shoulders
+  head.scale.multiplyScalar(BUST_H / (box.max.y - box.min.y));
+  box = new THREE.Box3().setFromObject(head);
+  const c = box.getCenter(new THREE.Vector3());
+  const TOP = 1.74;
+  head.position.add(new THREE.Vector3(-c.x, TOP - box.max.y, -c.z));
+  o.add(head);
+  const cloth = new THREE.MeshStandardMaterial({ color: 0x1d2026, roughness: 0.9 });
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.6, 48), cloth);
+  torso.scale.z = 0.55;
+  torso.position.set(0, TOP - BUST_H - 0.26, -0.02);
+  torso.castShadow = true;
+  o.add(torso);
+  o.updateMatrixWorld(true);
+  box = new THREE.Box3().setFromObject(head);
+  o.userData.eye = new THREE.Vector3(0, TOP - 0.115, box.max.z - 0.03);
+  o.userData.measureEye = () => {};
+  return o;
+}

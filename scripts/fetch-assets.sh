@@ -65,4 +65,20 @@ for H in brown_photostudio_02 lebombo; do
   [ -s public/hdri/$H.hdr ] || curl -sL -m 120 -H "User-Agent: lens-lab-local" -o public/hdri/$H.hdr "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/${H}_1k.hdr"
   echo "hdri $H"
 done
+# 换焦段: Depth Anything V2 Small (Apache-2.0) for local dev; the hosted site loads it from Hugging Face instead
+DA=public/ml/depth-anything-v2-small
+mkdir -p $DA/onnx
+for f in config.json preprocessor_config.json onnx/model_fp16.onnx onnx/model_quantized.onnx; do
+  [ -s $DA/$f ] || curl -sL -m 600 -o $DA/$f "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/$f"
+done
+echo "depth model $(du -sh $DA | cut -f1)"
+# 换焦段: face landmarks (MediaPipe Face Landmarker, Apache-2.0) give the camera-to-face distance
+mkdir -p public/models/mp/wasm
+[ -s public/models/mp/face_landmarker.task ] || curl -sL -m 300 -o public/models/mp/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+cp node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.* public/models/mp/wasm/
+# 换焦段 ground truth: a scanned real head (Lee Perry-Smith by Infinite Realities, CC BY 3.0, via the three.js examples)
+mkdir -p public/models/head
+for f in LeePerrySmith.glb Map-COL.jpg Infinite-Level_02_Tangent_SmoothUV.jpg; do
+  [ -s public/models/head/$f ] || curl -sL -m 300 -o public/models/head/$f "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/LeePerrySmith/$f"
+done
 du -sh public/models public/tex public/hdri $RAW/rocketbox

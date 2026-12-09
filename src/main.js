@@ -38,7 +38,7 @@ const app = {
     if (!app.views[tab]) {
       const root = document.getElementById(`view-${tab}`);
       const mod =
-        tab === 'catalog' ? await import('./views/catalog.js') : tab === 'bench' ? await import('./views/bench.js') : await import('./views/studio.js');
+        tab === 'catalog' ? await import('./views/catalog.js') : tab === 'bench' ? await import('./views/bench.js') : tab === 'refocal' ? await import('./views/refocal.js') : await import('./views/studio.js');
       app.views[tab] = mod.create(root, app);
     }
     app.views[tab].show?.(opts);

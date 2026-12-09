@@ -11,7 +11,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { el, slider, check, seg, F_STOPS, fmtM } from '../ui.js';
 import { asset, setLensImg } from '../assets.js';
-import { CHARS, loadChar, STATIC, loadStatic } from './chars.js';
+import { CHARS, loadChar, STATIC, loadStatic, loadScanHead } from './chars.js';
 import { shrinkTextures } from './shrink.js';
 
 const SHUTTERS = [1 / 8000, 1 / 4000, 1 / 2000, 1 / 1000, 1 / 500, 1 / 250, 1 / 125, 1 / 100, 1 / 60, 1 / 50, 1 / 30, 1 / 25, 1 / 15, 1 / 8, 1 / 4];
@@ -507,6 +507,7 @@ function buildSet() {
   };
   const eye = new THREE.Vector3(0, 1.6, 0.1);
   const loadPerson = async (k) => {
+    if (k === 'scan') return (people[k] = await loadScanHead());
     if (STATIC[k]) return (people[k] = await loadStatic(k));
     if (CHARS[k]) return (people[k] = await loadChar(k));
     const [, dir, pre] = PEOPLE[k];
@@ -933,6 +934,7 @@ export function create(root, app) {
     const headTop = eye.y / 0.89 + 0.05;
     let aimY = st.D < 1.6 ? eye.y : eye.y - Math.min(0.42, (st.D - 1.6) * 0.25);
     aimY = Math.min(eye.y, Math.max(aimY, headTop - 0.9 * halfH));
+    if (st.aimY != null) aimY = st.aimY; // test hook: fixed aim (level camera for dolly ground truth)
     shot.position.set(0, st.camH, st.D);
     shot.lookAt(0, aimY, eye.z);
     shot.updateMatrixWorld();
@@ -1197,6 +1199,38 @@ export function create(root, app) {
   setLens(0);
   setPerson(st.person);
   return {
+    _st: st, // test hooks (scripts/refocal-truth.mjs)
+    _sync: () => sync(),
+    _canvas: vf.domElement,
+    _eye: eye,
+    // test hook: true z-depth (metres along the view axis) of the current shot, w×h, row 0 = top
+    _truthDepth(w, h) {
+      const t = new THREE.WebGLRenderTarget(w, h);
+      const mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+      const keep = scene.overrideMaterial, keepBg = scene.background;
+      scene.overrideMaterial = mat;
+      scene.background = null;
+      vf.setRenderTarget(t);
+      vf.setClearColor(0xffffff, 1);
+      vf.clear();
+      vf.render(scene, shot);
+      const px = new Uint8Array(w * h * 4);
+      vf.readRenderTargetPixels(t, 0, 0, w, h, px);
+      vf.setRenderTarget(null);
+      scene.overrideMaterial = keep;
+      scene.background = keepBg;
+      t.dispose();
+      const out = new Float32Array(w * h), n = shot.near, f = shot.far;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const i = ((h - 1 - y) * w + x) * 4;
+          const d = px[i] / 256 + px[i + 1] / 65536 + px[i + 2] / 16777216 + px[i + 3] / 255 / 16777216; // unpackRGBAToDepth
+          out[y * w + x] = (n * f) / ((f - n) * d - f) * -1; // perspective depth → view distance
+        }
+      return Array.from(out);
+    },
+    _people: people,
+    _setPerson: (k) => setPerson(k),
     show(opts) {
       layout();
       if (opts.lensNo) {
